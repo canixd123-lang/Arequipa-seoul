@@ -25,7 +25,8 @@ jobs:
           java-version: '21'
 
       - name: Configurar Android SDK
-        uses: android-actions/setup-android@v3
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
 
       - name: Instalar SDK
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
